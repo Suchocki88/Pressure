@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pressure Detectives - Standards Alignment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #6366f1;
+        }
+        
+        .activity-title {
+            color: #6366f1;
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            color: #8b5cf6;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+        
+        .selector-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(145deg, #f5f3ff, #ede9fe);
+            border-radius: 12px;
+            border-left: 5px solid #6366f1;
+        }
+        
+        .selector-label {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .state-selector {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .state-selector:hover {
+            border-color: #6366f1;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+        }
+        
+        .state-selector:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .standards-display {
+            margin-top: 25px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            min-height: 200px;
+        }
+        
+        .standards-title {
+            color: #6366f1;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #6366f1;
+        }
+        
+        .standard-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #8b5cf6;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #8b5cf6;
+            font-size: 1.05em;
+            margin-bottom: 8px;
+        }
+        
+        .standard-description {
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .activity-connection {
+            font-style: italic;
+            color: #6366f1;
+            background: #f5f3ff;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #8b5cf6;
+            font-style: italic;
+            padding: 40px;
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(145deg, #fefce8, #fef3c7);
+            border-radius: 8px;
+            border-left: 4px solid #8b5cf6;
+            font-size: 0.95em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="activity-title">Pressure Detectives</h1>
+            <p class="subtitle">Investigating Atmospheric Pressure and Weather Prediction</p>
+        </div>
+        
+        <div class="selector-section">
+            <label for="stateSelector" class="selector-label">Select Your State/Region Standards:</label>
+            <select id="stateSelector" class="state-selector">
+                <option value="">Choose your state or region...</option>
+                <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                <option value="california">California</option>
+                <option value="texas">Texas (TEKS)</option>
+                <option value="florida">Florida</option>
+                <option value="new_york">New York</option>
+                <option value="pennsylvania">Pennsylvania</option>
+                <option value="illinois">Illinois</option>
+                <option value="ohio">Ohio</option>
+                <option value="georgia">Georgia</option>
+                <option value="north_carolina">North Carolina</option>
+                <option value="michigan">Michigan</option>
+            </select>
+        </div>
+        
+        <div id="standardsDisplay" class="standards-display">
+            <div class="loading">Select a state or region above to view aligned standards</div>
+        </div>
+        
+        <div class="footer-note">
+            <strong>Note:</strong> This activity combines long-term data collection with atmospheric science concepts, using homemade barometers to investigate weather patterns and develop meteorological prediction skills.
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            ngss: {
+                title: "Next Generation Science Standards (NGSS)",
+                standards: [
+                    {
+                        code: "MS-ESS2-5",
+                        description: "Collect data to provide evidence for how the motions of air masses result in changes in weather patterns.",
+                        connection: "Students collect daily atmospheric pressure data and analyze how pressure changes correlate with weather pattern changes, providing evidence for air mass movements."
+                    },
+                    {
+                        code: "MS-ESS2-6", 
+                        description: "Develop and use a model of Earth's interior to explain how energy from the Earth's interior causes surface phenomena.",
+                        connection: "Students develop models connecting atmospheric pressure variations to weather phenomena, understanding how energy differences drive atmospheric circulation patterns."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                        connection: "Students define criteria for sensitive pressure detection and work within material constraints to design functional barometers for weather monitoring."
+                    },
+                    {
+                        code: "MS-ETS1-4",
+                        description: "Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process such that an optimal design can be achieved.",
+                        connection: "Students develop barometer models and iteratively improve their designs based on sensitivity and accuracy of pressure measurements over time."
+                    },
+                    {
+                        code: "5-ESS2-1",
+                        description: "Develop a model using an example to describe ways the geosphere interacts with other Earth systems.",
+                        connection: "Students model how the atmosphere (pressure changes) interacts with human experience and weather systems affecting the geosphere."
+                    },
+                    {
+                        code: "K-ESS2-1",
+                        description: "Use and share observations of local weather conditions to describe patterns over time.",
+                        connection: "Students make systematic observations of pressure and weather conditions to identify local weather patterns and atmospheric trends over time."
+                    }
+                ]
+            },
+            california: {
+                title: "California Science Standards",
+                standards: [
+                    {
+                        code: "6.4.e",
+                        description: "Students know differences in pressure, heat, air movement, and humidity result in changes of weather.",
+                        connection: "Students directly investigate how atmospheric pressure differences correlate with weather changes through systematic daily measurements and pattern analysis."
+                    },
+                    {
+                        code: "6.3.a",
+                        description: "Students know energy can be carried from one place to another by heat flow or by waves, including water, light and sound waves, or by moving objects.",
+                        connection: "Students understand how atmospheric energy differences create pressure variations that drive weather systems and air movement patterns."
+                    },
+                    {
+                        code: "6.2.d",
+                        description: "Students know earthquakes, volcanic eruptions, landslides, and floods change human and wildlife habitats.",
+                        connection: "Students understand how atmospheric pressure systems drive weather events (storms, floods) that can dramatically affect human and wildlife habitats."
+                    },
+                    {
+                        code: "Investigation & Experimentation 6.7.a",
+                        description: "Develop a hypothesis.",
+                        connection: "Students develop hypotheses about pressure-weather relationships before conducting week-long investigations with homemade barometers."
+                    },
+                    {
+                        code: "Investigation & Experimentation 6.7.f",
+                        description: "Read a topographic map and a geologic map for evidence provided on the maps and construct and interpret a simple scale map.",
+                        connection: "Students interpret pressure data patterns over time, constructing graphs and maps showing pressure trends and weather correlations."
+                    }
+                ]
+            },
+            texas: {
+                title: "Texas Essential Knowledge and Skills (TEKS)",
+                standards: [
+                    {
+                        code: "6.8.A",
+                        description: "Compare and contrast potential and kinetic energy.",
+                        connection: "Students understand how atmospheric pressure differences represent potential energy that converts to kinetic energy in wind and weather system movement."
+                    },
+                    {
+                        code: "6.8.B",
+                        description: "Identify and describe the changes in position, direction, and speed of an object when acted upon by unbalanced forces.",
+                        connection: "Students observe how pressure differences create unbalanced forces that cause air movement and weather changes in atmospheric systems."
+                    },
+                    {
+                        code: "6.10.A",
+                        description: "Build a model to illustrate how the compositional and mechanical layers of Earth affect the development of surface features.",
+                        connection: "Students model how atmospheric layers and pressure variations affect surface weather conditions and atmospheric phenomena."
+                    },
+                    {
+                        code: "6.2.A",
+                        description: "Plan and implement comparative and descriptive investigations by making observations and asking well-defined questions.",
+                        connection: "Students plan week-long pressure monitoring investigations, comparing daily readings while making systematic weather observations."
+                    },
+                    {
+                        code: "6.2.C",
+                        description: "Collect and record data using the International System of Units (SI) and qualitative means such as labeled drawings, writing, and graphic organizers.",
+                        connection: "Students collect quantitative pressure measurements and qualitative weather observations through systematic daily data recording and analysis."
+                    }
+                ]
+            },
+            florida: {
+                title: "Florida Standards",
+                standards: [
+                    {
+                        code: "SC.6.E.7.3",
+                        description: "Describe how global patterns such as the jet stream and water currents influence local weather in measurable terms such as temperature, air pressure, wind direction and speed, and humidity and precipitation.",
+                        connection: "Students measure local air pressure changes and connect them to broader weather patterns, understanding how global systems influence local conditions."
+                    },
+                    {
+                        code: "SC.6.E.7.5",
+                        description: "Explain how energy provided by the sun influences global patterns of atmospheric movement and the temperature differences between air, water, and land.",
+                        connection: "Students understand how solar energy creates temperature differences that drive atmospheric pressure variations and weather pattern development."
+                    },
+                    {
+                        code: "SC.6.N.1.1",
+                        description: "Define a problem from the sixth grade curriculum, use appropriate reference materials to support scientific understanding, plan and carry out scientific investigation of various types.",
+                        connection: "Students define weather prediction problems, research atmospheric pressure principles, and carry out systematic week-long pressure monitoring investigations."
+                    },
+                    {
+                        code: "SC.6.N.1.5",
+                        description: "Recognize that science involves creativity, not just logical thinking, and is based on observation of the natural world.",
+                        connection: "Students use creative problem-solving to design sensitive barometers while making systematic observations of natural atmospheric pressure variations."
+                    },
+                    {
+                        code: "SC.6.N.3.4",
+                        description: "Identify the role of models in the context of the sixth and seventh grade science benchmarks.",
+                        connection: "Physical barometer models help students understand large-scale atmospheric pressure systems and weather prediction principles."
+                    }
+                ]
+            },
+            new_york: {
+                title: "New York State Learning Standards",
+                standards: [
+                    {
+                        code: "MS-ESS2-5",
+                        description: "Collect data to provide evidence for how the motions of air masses result in changes in weather patterns.",
+                        connection: "Students collect systematic pressure data over time to provide evidence for how atmospheric pressure changes correlate with weather pattern movements."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                        connection: "Students define precise criteria for atmospheric pressure detection sensitivity while working within material constraints for barometer construction."
+                    },
+                    {
+                        code: "MS-ETS1-4",
+                        description: "Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process such that an optimal design can be achieved.",
+                        connection: "Students develop barometer models and iteratively improve their design based on measurement sensitivity and long-term data collection accuracy."
+                    },
+                    {
+                        code: "5-ESS2-1",
+                        description: "Develop a model using an example to describe ways the geosphere interacts with other Earth systems.",
+                        connection: "Students model how atmospheric pressure systems interact with surface weather conditions affecting human activities and Earth system interactions."
+                    },
+                    {
+                        code: "K-ESS2-1",
+                        description: "Use and share observations of local weather conditions to describe patterns over time.",
+                        connection: "Students make daily observations of pressure and weather conditions to identify local atmospheric patterns and weather trends over extended periods."
+                    }
+                ]
+            },
+            pennsylvania: {
+                title: "Pennsylvania Academic Standards",
+                standards: [
+                    {
+                        code: "3.5.6.C",
+                        description: "Describe sources of Earth materials and their locations on Earth.",
+                        connection: "Students understand how atmospheric materials (air masses) move and create pressure differences that affect weather patterns and surface conditions."
+                    },
+                    {
+                        code: "3.2.6.A",
+                        description: "Apply knowledge of models to make predictions, draw inferences or explain technological concepts.",
+                        connection: "Students use barometer models to predict weather changes and explain meteorological technologies used in professional weather forecasting."
+                    },
+                    {
+                        code: "3.2.7.B",
+                        description: "Apply knowledge of scale as a way to relate concepts and ideas to one another.",
+                        connection: "Students understand scale relationships between local pressure measurements and regional/global atmospheric pressure systems affecting weather."
+                    },
+                    {
+                        code: "3.1.7.A",
+                        description: "Explain the parts of a simple experimental design and identify variables.",
+                        connection: "Students design controlled pressure monitoring experiments with clear variables (time, location, weather conditions) and systematic procedures."
+                    },
+                    {
+                        code: "3.1.7.C",
+                        description: "Identify and use the elements of scientific inquiry to solve problems.",
+                        connection: "Complete scientific inquiry process from pressure detection problems through systematic data collection to weather prediction and pattern analysis."
+                    }
+                ]
+            },
+            illinois: {
+                title: "Illinois Learning Standards",
+                standards: [
+                    {
+                        code: "MS-ESS2-5",
+                        description: "Collect data to provide evidence for how the motions of air masses result in changes in weather patterns.",
+                        connection: "Students systematically collect pressure data to provide evidence for how air mass movements create detectable pressure changes that correlate with weather patterns."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define criteria and constraints of a design problem to ensure successful solution.",
+                        connection: "Students define specific criteria for atmospheric pressure detection while working within material and sensitivity constraints for effective barometer design."
+                    },
+                    {
+                        code: "MS-ETS1-4",
+                        description: "Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process.",
+                        connection: "Students develop barometer models and use performance data to iteratively improve their pressure measurement accuracy and weather prediction capabilities."
+                    },
+                    {
+                        code: "5-ESS2-1",
+                        description: "Develop a model using an example to describe ways the geosphere interacts with other Earth systems.",
+                        connection: "Students model how atmospheric pressure systems interact with surface weather conditions and human experiences like elevation changes."
+                    },
+                    {
+                        code: "K-ESS2-1",
+                        description: "Use and share observations of local weather conditions to describe patterns over time.",
+                        connection: "Students make systematic observations of pressure and weather to identify local atmospheric patterns and develop weather prediction skills."
+                    }
+                ]
+            },
+            ohio: {
+                title: "Ohio Learning Standards",
+                standards: [
+                    {
+                        code: "7.ESS.1",
+                        description: "The hydrologic cycle illustrates the changing states of water as it moves through the lithosphere, biosphere, hydrosphere and atmosphere.",
+                        connection: "Students understand how atmospheric pressure variations drive weather systems that affect water movement through different Earth system components."
+                    },
+                    {
+                        code: "6.PS.3", 
+                        description: "There are two categories of energy: kinetic energy and potential energy.",
+                        connection: "Students observe how atmospheric pressure differences represent potential energy that converts to kinetic energy in wind and weather system movement."
+                    },
+                    {
+                        code: "6.PS.4",
+                        description: "Changes of state are explained by a model of matter composed of atoms and/or molecules that are in motion.",
+                        connection: "Students understand how air molecule motion and density changes create pressure variations that their barometers detect and measure."
+                    },
+                    {
+                        code: "6.SIA.1",
+                        description: "Formulate testable questions and hypotheses based on observation or research.",
+                        connection: "Students formulate testable hypotheses about pressure-weather relationships based on atmospheric observations and meteorological research."
+                    },
+                    {
+                        code: "6.SIA.5",
+                        description: "Think critically and logically to connect evidence and make inferences.",
+                        connection: "Students think critically about pressure data patterns to make logical inferences about weather prediction and atmospheric system behavior."
+                    }
+                ]
+            },
+            georgia: {
+                title: "Georgia Standards of Excellence",
+                standards: [
+                    {
+                        code: "S6E4.a",
+                        description: "Demonstrate that land and water absorb and lose heat at different rates and explain the resulting effects on weather patterns.",
+                        connection: "Students understand how differential heating creates pressure differences that their barometers detect, driving local and regional weather patterns."
+                    },
+                    {
+                        code: "S6E4.b",
+                        description: "Relate the movement of air masses, high and low pressure systems, and frontal boundaries to local weather phenomena.",
+                        connection: "Students directly measure pressure changes associated with high and low pressure systems, connecting their data to local weather phenomena."
+                    },
+                    {
+                        code: "S6E4.c",
+                        description: "Relate how moisture evaporating from the oceans affects the weather patterns and weather events such as hurricanes.",
+                        connection: "Students understand how pressure systems drive moisture movement and weather events, connecting their local pressure measurements to larger systems."
+                    },
+                    {
+                        code: "S6CS4",
+                        description: "Students will use tools and instruments for observing, measuring, and manipulating scientific equipment and materials.",
+                        connection: "Students construct and use barometric instruments for systematic atmospheric pressure measurement and weather pattern documentation."
+                    },
+                    {
+                        code: "S6CS2",
+                        description: "Students will use standard safety practices for all classroom laboratory and field investigations.",
+                        connection: "Students practice safe laboratory procedures while constructing barometers and conducting systematic weather monitoring investigations."
+                    }
+                ]
+            },
+            north_carolina: {
+                title: "North Carolina Essential Standards",
+                standards: [
+                    {
+                        code: "6.E.2.5",
+                        description: "Conclude that the sun is the major source of energy for phenomena on Earth's surface; it powers winds, ocean currents, and the water cycle.",
+                        connection: "Students understand how solar energy creates temperature differences that drive atmospheric pressure variations detected by their barometers."
+                    },
+                    {
+                        code: "6.E.2.6",
+                        description: "Explain how convection affects weather patterns and climate.",
+                        connection: "Students observe how pressure changes relate to convection processes that drive local weather patterns and atmospheric circulation."
+                    },
+                    {
+                        code: "6.P.1.3",
+                        description: "Explain the effects of electromagnetic radiation on various materials to include absorption, scattering and change in temperature.",
+                        connection: "Students understand how solar radiation creates temperature differences that drive atmospheric pressure variations their instruments detect."
+                    },
+                    {
+                        code: "6.P.3.1",
+                        description: "Illustrate the transfer of heat energy from warmer objects to cooler objects by conduction, convection and radiation and the effects that may result.",
+                        connection: "Students connect heat energy transfer processes to atmospheric pressure variations that create weather patterns their barometers monitor."
+                    },
+                    {
+                        code: "6.P.3.3",
+                        description: "Explain the suitability of materials for use in technological design based on a response to heat, electrical energy, mechanical energy, and chemical energy.",
+                        connection: "Students evaluate material suitability for barometer construction based on response to atmospheric pressure (mechanical energy) variations."
+                    }
+                ]
+            },
+            michigan: {
+                title: "Michigan Science Standards",
+                standards: [
+                    {
+                        code: "MS-ESS2-5",
+                        description: "Collect data to provide evidence for how the motions of air masses result in changes in weather patterns.",
+                        connection: "Students collect systematic atmospheric pressure data to provide evidence for how air mass movements create detectable pressure changes correlating with weather patterns."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                        connection: "Students define precise criteria for sensitive atmospheric pressure detection while working within material constraints for effective barometer design."
+                    },
+                    {
+                        code: "MS-ETS1-4",
+                        description: "Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process.",
+                        connection: "Students develop barometer models and use measurement data to iteratively improve their design for enhanced pressure detection and weather prediction."
+                    },
+                    {
+                        code: "5-ESS2-1",
+                        description: "Develop a model using an example to describe ways the geosphere interacts with other Earth systems.",
+                        connection: "Students model how atmospheric pressure systems interact with surface conditions and human experiences, demonstrating Earth system interactions."
+                    },
+                    {
+                        code: "K-ESS2-1",
+                        description: "Use and share observations of local weather conditions to describe patterns over time.",
+                        connection: "Students make systematic pressure and weather observations to identify local atmospheric patterns and develop meteorological prediction skills."
+                    }
+                ]
+            }
+        };
+
+        document.getElementById('stateSelector').addEventListener('change', function() {
+            const selectedState = this.value;
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            if (selectedState === '') {
+                displayDiv.innerHTML = '<div class="loading">Select a state or region above to view aligned standards</div>';
+                return;
+            }
+            
+            const stateData = standardsData[selectedState];
+            if (stateData) {
+                let html = `<div class="standards-title">${stateData.title}</div>`;
+                
+                stateData.standards.forEach(standard => {
+                    html += `
+                        <div class="standard-item">
+                            <div class="standard-code">${standard.code}</div>
+                            <div class="standard-description">${standard.description}</div>
+                            <div class="activity-connection"><strong>Activity Connection:</strong> ${standard.connection}</div>
+                        </div>
+                    `;
+                });
+                
+                displayDiv.innerHTML = html;
+            }
+        });
+    </script>
+</body>
+</html>
